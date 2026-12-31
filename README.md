@@ -15,25 +15,24 @@ Python calculates every score and selects the stocks. An optional AI writer expl
 flowchart TB
     accTitle: MarketLens morning briefing architecture
     accDescr: Three data sources feed Python validation and scoring. The report combines rule-based results with optional checked commentary. A separate sender verifies the archive before emailing the brief. Later runs evaluate the original rankings.
-    P["Alpaca<br/>Prices and volume"] --> V
-    F["SEC EDGAR<br/>Filings and financials"] --> V
-    N["Public feeds<br/>News and calendars"] --> V
-    V["Check trading dates, freshness and coverage"]
-    V --> S["Python · Score opportunity and risk"]
-    S --> R["Rankings and rule-based text"]
-    S -.-> A["Optional AI commentary"]
-    A -.->|Accepted notes only| B
-    R --> B["Build the seven-section brief"]
-    B --> D["Amazon S3 · Archive reports and scores"]
-    D --> E["Verify files and send via Amazon SES"]
-    E --> O["Compare outcomes after 5 and 20 sessions"]
+    P["Alpaca<br/>Daily prices"] --> S
+    F["SEC EDGAR<br/>Filings"] --> S
+    N["Public feeds<br/>News and dates"] --> S
+    S["Python<br/>Check and score"]
+    S --> R["Rankings and<br/>risk ratings"]
+    S -.-> A["Optional AI<br/>Checked notes"]
+    R --> B["Jinja<br/>Build the brief"]
+    A -.-> B
+    B --> D["Amazon S3<br/>Archive files"]
+    D --> E["Verify and send<br/>via Amazon SES"]
+    E --> O["Review results<br/>Days 5 and 20"]
 
     classDef input fill:#eef2ff,stroke:#818cf8,color:#1e1b4b
     classDef core fill:#0f3349,stroke:#0f3349,color:#ffffff
     classDef optional fill:#fff7ed,stroke:#d97706,color:#78350f,stroke-dasharray:5 4
     classDef output fill:#e6f6f3,stroke:#0d9488,color:#134e4a
     class P,F,N input
-    class V,S,R,B core
+    class S,R,B core
     class A optional
     class D,E,O output
 ```
